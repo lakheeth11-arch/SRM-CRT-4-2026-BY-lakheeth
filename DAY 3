@@ -1,0 +1,29 @@
+Problem 1 
+Leetcode 796
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        if(s.length() != goal.length()){
+            return false;
+        }
+        return (s + s).contains(goal);
+    }
+}
+
+Question - 2
+Leetcode 392
+Is Subsequence 
+Optimal
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+        int first = 0;
+        int second = 0;
+
+        while(first < s.length() && second < t.length()){
+            if(s.charAt(first) == t.charAt(second)) {
+                first++;
+            }
+            second++;
+        }
+        return first == s.length();
+    }
+}
