@@ -1,0 +1,55 @@
+GFG-Ways to tile a floor:
+class Solution {
+    public int numberOfWays(int n) {
+        if (n <= 2) return n;
+
+        int prev2 = 1;
+        int prev1 = 2; 
+
+        for (int i = 3; i <= n; i++) {
+            int curr = prev1 + prev2;
+            prev2 = prev1;
+            prev1 = curr;
+        }
+        return prev1;
+    }
+}
+GFG-Count Subsets with Sum:
+class Solution {
+    static int perfectSum(int[] arr, int target) {
+        int n = arr.length;
+        int[] dp = new int[target + 1];
+        dp[0] = 1;
+
+        for (int i = 0; i < n; i++) {
+            for (int s = target; s >= arr[i]; s--) {
+                dp[s] += dp[s - arr[i]];
+            }
+        }
+
+        return dp[target];
+    }
+}
+GFG-Friends Pairing Probelm:
+class Solution {
+    public int countFriendsPairings(int n) {
+        // code here
+        if (n == 1)return 1;
+        if(n == 2)return 2;
+        
+        return countFriendsPairings(n - 1) + countFriendsPairings(n - 2) * ( n - 1);
+    }
+}
+
+Question - 3
+Nth- Tribonacci Number 
+Leetcode -- 1137
+
+class Solution {
+    public int tribonacci(int n) {
+        if(n == 0) return 0;
+        if( n == 1 || n == 2) return 1;
+
+        return tribonacci(n - 1) + tribonacci(n - 2) + tribonacci(n - 3);
+    }
+}
